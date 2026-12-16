@@ -8,7 +8,7 @@
   <title>The Smallest Lantern · A Christmas Story</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
   <style>
     :root {
       --night-0: #040c18;
@@ -349,6 +349,52 @@
       text-wrap: pretty;
     }
     .story-body p:last-child { margin-bottom: 0; }
+
+    /* Festive story accents: warm highlighter, evergreen and cranberry inks,
+       and a hand-drawn gold wavy underline. All are inline and wrap safely. */
+    .hl-marker {
+      padding: 0 .1em;
+      margin: 0 -.015em;
+      color: #342116;
+      font-weight: 500;
+      background-color: transparent;
+      background-image: linear-gradient(100deg, rgba(255, 191, 82, .64) 0%, rgba(255, 173, 62, .5) 55%, rgba(255, 198, 96, .42) 100%);
+      background-repeat: no-repeat;
+      background-size: 100% .46em;
+      background-position: 0 88%;
+      border-radius: .16em;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+
+    .hl-berry {
+      color: #8c2a22;
+      font-weight: 600;
+      letter-spacing: .004em;
+    }
+
+    .hl-forest {
+      color: #24563f;
+      font-weight: 600;
+      letter-spacing: .004em;
+    }
+
+    .hl-underline {
+      text-decoration-line: underline;
+      text-decoration-style: wavy;
+      text-decoration-color: rgba(179, 108, 37, .82);
+      text-decoration-thickness: 1.3px;
+      text-underline-offset: .2em;
+    }
+
+    .hl-glow {
+      padding: 0 .14em;
+      margin: 0 -.04em;
+      border-radius: .45em;
+      background-image: radial-gradient(ellipse 68% 58% at 50% 56%, rgba(255, 188, 84, .46) 0%, rgba(255, 198, 104, .2) 52%, rgba(255, 198, 104, 0) 78%);
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
 
     .dropcap {
       float: left;
@@ -1035,21 +1081,21 @@
       </div>
 
       <div class="story-body">
-        <p><span class="dropcap">O</span>n Christmas Eve, Willow Lane smelled of cinnamon and snow. Inside the little blue house at number nine, Theo sat on the stairs in his socks, counting the coins in his coat pocket: seven pennies, a button, and a smooth gray stone he had kept since summer.</p>
+        <p><span class="dropcap">O</span>n Christmas Eve, Willow Lane smelled of <mark class="hl-marker">cinnamon and snow</mark>. Inside the little blue house at number nine, <strong class="hl-berry">Theo</strong> sat on the stairs in his socks, counting the coins in his coat pocket: seven pennies, a button, and <span class="hl-underline">a smooth gray stone</span> he had kept since summer.</p>
 
-        <p>His mother sent him to the corner shop for one last thing&mdash;a jar of honey for Christmas morning. Snow was already up to his bootlaces, and every window glowed like a lantern. Through the Baileys&rsquo; glass he saw a goose, a tower of oranges, and a tree whose star brushed the ceiling. Their own tree was a brave branch from the yard, dressed in paper stars and one silver bell from his grandmother.</p>
+        <p>His mother sent him to the corner shop for one last thing&mdash;<strong class="hl-forest">a jar of honey</strong> for Christmas morning. Snow was already up to his bootlaces, and every window <mark class="hl-marker">glowed like a lantern</mark>. Through the Baileys&rsquo; glass he saw a goose, a tower of oranges, and a tree whose star brushed the ceiling. Their own tree was <span class="hl-underline">a brave branch from the yard</span>, dressed in paper stars and one silver bell from his grandmother.</p>
 
-        <p>At the shop, Theo set the honey on the counter while old Mr. Abernathy counted out his change. The shopkeeper&rsquo;s hands were red from the cold, and the shop was empty. &ldquo;Home to your family now,&rdquo; he said. &ldquo;Mind the ice by the church.&rdquo;</p>
+        <p>At the shop, Theo set the honey on the counter while <strong class="hl-forest">old Mr. Abernathy</strong> counted out his change. The shopkeeper&rsquo;s hands were <span class="hl-underline">red from the cold</span>, and the shop was empty. &ldquo;Home to your family now,&rdquo; he said. &ldquo;Mind the ice by the church.&rdquo;</p>
 
-        <p>Theo was halfway home when he heard a small, cracked sound, like a bell left out in the cold. On the bench by the bus stop sat a stray dog, thin as a broom, with snow on its whiskers and one ear folded over. It looked at Theo, then at the brown paper bag in his hand, then quickly away, as if it had learned not to hope too loudly.</p>
+        <p>Theo was halfway home when he heard <span class="hl-underline">a small, cracked sound</span>, like a bell left out in the cold. On the bench by the bus stop sat <strong class="hl-forest">a stray dog</strong>, thin as a broom, with snow on its whiskers and one ear folded over. It looked at Theo, then at the brown paper bag in his hand, then quickly away, as if it had learned <mark class="hl-marker">not to hope too loudly</mark>.</p>
 
-        <p>Theo thought of the honey. He thought of his mother&rsquo;s face if he came home empty-handed. Then he sat down in the snow, opened the bag, and unwrapped the bread she had tucked beside the jar. The dog ate half the loaf in three careful bites, then leaned its warm weight against Theo&rsquo;s knee. &ldquo;Merry Christmas,&rdquo; Theo whispered, and gave it his gray stone, too.</p>
+        <p>Theo thought of the honey. He thought of his mother&rsquo;s face if he came home empty-handed. Then he <mark class="hl-marker">sat down in the snow</mark>, opened the bag, and unwrapped the bread she had tucked beside the jar. The dog ate half the loaf <span class="hl-underline">in three careful bites</span>, then leaned its <strong class="hl-berry">warm weight</strong> against Theo&rsquo;s knee. &ldquo;Merry Christmas,&rdquo; Theo whispered, and gave it his gray stone, too.</p>
 
-        <p>At home, his mother listened without a word. Then she kissed his head, wrapped a blanket around his shoulders, and picked up the jar of honey. &ldquo;Come on,&rdquo; she said. &ldquo;I have a feeling someone is waiting for a proper Christmas.&rdquo;</p>
+        <p>At home, his mother <span class="hl-underline">listened without a word</span>. Then she kissed his head, wrapped a blanket around his shoulders, and picked up the jar of honey. &ldquo;Come on,&rdquo; she said. &ldquo;I have a feeling someone is waiting for <mark class="hl-marker">a proper Christmas</mark>.&rdquo;</p>
 
-        <p>The dog was still on the bench, wearing a crown of snow. When it saw Theo, its tail swept a clean arc across the seat. His mother knelt, spread the blanket over its narrow back, and set down a saucer of warm bread and honey. From the corner shop came a jingle; Mr. Abernathy crossed the street with a basket of oranges and a red ribbon. &ldquo;For the guest of honor,&rdquo; he said. &ldquo;And for the boy who shared his supper.&rdquo;</p>
+        <p>The dog was still on the bench, wearing <mark class="hl-marker">a crown of snow</mark>. When it saw Theo, its tail swept a clean arc across the seat. His mother knelt, spread the blanket over its narrow back, and set down a saucer of <span class="hl-underline">warm bread and honey</span>. From the corner shop came a jingle; Mr. Abernathy crossed the street with a basket of oranges and a red ribbon. &ldquo;For the guest of honor,&rdquo; he said. &ldquo;And for <strong class="hl-berry">the boy who shared his supper</strong>.&rdquo;</p>
 
-        <p>They named the dog Pip, because he followed them home one happy step at a time. By midnight he was asleep on the hearthrug, paws twitching toward some bright dream. The branch in the corner wore its silver bell and a new red ribbon. Outside, snow kept falling on Willow Lane, but every window glowed like a lantern&mdash;and number nine glowed brightest of all.</p>
+        <p>They named the dog <strong class="hl-forest">Pip</strong>, because he followed them home <mark class="hl-marker">one happy step at a time</mark>. By midnight he was asleep on the hearthrug, paws twitching toward some bright dream. The branch in the corner wore its silver bell and a new red ribbon. Outside, snow kept falling on Willow Lane, but every window glowed like a lantern&mdash;and number nine <strong class="hl-berry hl-glow">glowed brightest of all</strong>.</p>
       </div>
 
       <p class="signoff">Merry Christmas</p>
