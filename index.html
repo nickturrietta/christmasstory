@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071221">
+  <meta name="description" content="The Smallest Lantern — an original Christmas story, told beside a snowy evergreen forest and a crackling fireplace.">
+  <title>The Smallest Lantern · A Christmas Story</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --night-0: #040c18;
+      --night-1: #071528;
+      --night-2: #0d2742;
+      --night-3: #1b4166;
+      --cream: #f7ead2;
+      --cream-soft: #ecd7b4;
+      --gold: #f2c477;
+      --gold-bright: #ffe2a3;
+      --ember: #ff8a2a;
+      --ember-deep: #b6401a;
+      --parchment: #f5e7d0;
+      --ink: #31231a;
+      --ink-soft: #5b4638;
+      --room-w: 35vw;
+      --pad-x: 18px;
+      --motion-scale: 1;
+      --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --font-body: "Lora", Georgia, "Times New Roman", serif;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      :root { --motion-scale: 1.9; }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      background: var(--night-0);
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-width: 0;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      color: var(--cream);
+      font-family: var(--font-body);
+      background: var(--night-0);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background: rgba(242, 196, 119, .45);
+      color: #1b120c;
+    }
+
+    a { color: inherit; }
+
+    svg { display: block; }
+
+    .skip-link {
+      position: fixed;
+      top: calc(10px + env(safe-area-inset-top, 0px));
+      left: 50%;
+      z-index: 100;
+      transform: translate(-50%, -180%);
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--gold-bright);
+      color: #2b1a10;
+      font-family: var(--font-body);
+      font-size: .9rem;
+      font-weight: 500;
+      text-decoration: none;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+      transition: transform .2s ease;
+    }
+    .skip-link:focus { transform: translate(-50%, 0); outline: 2px solid #fff; outline-offset: 3px; }
+
+    /* ---------- Sky and stars ---------- */
+    .night-sky {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 62% 52% at 80% 15%, rgba(54, 110, 164, .52), transparent 64%),
+        radial-gradient(ellipse 48% 42% at 12% 88%, rgba(44, 98, 145, .46), transparent 68%),
+        radial-gradient(ellipse 90% 40% at 50% 100%, rgba(88, 143, 184, .28), transparent 70%),
+        linear-gradient(180deg, #040b16 0%, #071527 26%, #0c233d 56%, #153a5e 82%, #275275 100%);
+    }
+
+    .starfield {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .star {
+      position: absolute;
+      width: var(--s, 2px);
+      height: var(--s, 2px);
+      border-radius: 50%;
+      background: #f5f9ff;
+      box-shadow: 0 0 7px 1px rgba(188, 219, 255, .65);
+      opacity: var(--o, .6);
+      animation: twinkle calc(var(--d, 3.4s) * var(--motion-scale)) ease-in-out var(--delay, 0s) infinite alternate;
+    }
+
+    .star--bright::before,
+    .star--bright::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      background: linear-gradient(90deg, transparent, rgba(255, 249, 230, .9), transparent);
+      transform: translate(-50%, -50%);
+      width: 14px;
+      height: 1px;
+    }
+    .star--bright::after { transform: translate(-50%, -50%) rotate(90deg); }
+
+    @keyframes twinkle {
+      0% { opacity: calc(var(--o, .6) * .35); transform: scale(.82); }
+      100% { opacity: var(--o, .6); transform: scale(1.12); }
+    }
+
+    /* ---------- Page layout (mobile first) ---------- */
+    .layout {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        "hero"
+        "story"
+        "hearth"
+        "footer";
+      min-height: 100dvh;
+    }
+
+    /* ---------- Outdoor winter scene ---------- */
+    .outdoor {
+      grid-area: hero;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: clamp(330px, 47dvh, 440px);
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .outdoor::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 42%;
+      background: linear-gradient(180deg, transparent, rgba(4, 12, 24, .46));
+      z-index: 1;
+    }
+    .landscape {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ---------- Masthead ---------- */
+    .masthead {
+      position: absolute;
+      top: calc(env(safe-area-inset-top, 0px) + 15px);
+      left: max(18px, env(safe-area-inset-left, 0px));
+      right: max(18px, env(safe-area-inset-right, 0px));
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: none;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--cream);
+      text-decoration: none;
+      pointer-events: auto;
+      text-shadow: 0 2px 12px rgba(2, 8, 18, .85);
+    }
+    .brand:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 5px; border-radius: 6px; }
+    .brand__mark {
+      width: 26px;
+      height: 26px;
+      flex: 0 0 auto;
+      color: var(--gold);
+      filter: drop-shadow(0 0 8px rgba(242, 196, 119, .55));
+      animation: markSway calc(7s * var(--motion-scale)) ease-in-out infinite alternate;
+      transform-origin: 50% 50%;
+    }
+    @keyframes markSway {
+      0% { transform: rotate(-8deg) scale(.97); }
+      100% { transform: rotate(8deg) scale(1.03); }
+    }
+    .brand__name {
+      font-family: var(--font-display);
+      font-size: 1.06rem;
+      font-weight: 500;
+      letter-spacing: .055em;
+      white-space: nowrap;
+    }
+    .masthead__date {
+      padding: 6px 11px;
+      border: 1px solid rgba(247, 231, 204, .26);
+      border-radius: 999px;
+      background: rgba(5, 16, 31, .38);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      color: rgba(248, 235, 212, .92);
+      font-size: clamp(.6rem, 2.2vw, .7rem);
+      font-weight: 500;
+      letter-spacing: .17em;
+      line-height: 1.2;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* ---------- Story card ---------- */
+    .story-card {
+      grid-area: story;
+      position: relative;
+      z-index: 10;
+      min-width: 0;
+      margin: clamp(-80px, -16vw, -52px) max(14px, env(safe-area-inset-right, 0px)) 0 max(14px, env(safe-area-inset-left, 0px));
+      padding: clamp(28px, 7.2vw, 42px) clamp(22px, 6.6vw, 40px) clamp(24px, 6vw, 36px);
+      color: var(--ink);
+      background:
+        radial-gradient(120% 70% at 12% 0%, rgba(255, 251, 240, .82), transparent 58%),
+        radial-gradient(90% 60% at 100% 100%, rgba(196, 140, 84, .2), transparent 65%),
+        linear-gradient(180deg, rgba(247, 236, 216, .975) 0%, rgba(240, 224, 196, .965) 100%);
+      border: 1px solid rgba(255, 243, 220, .74);
+      border-radius: 20px 20px 16px 16px;
+      box-shadow:
+        0 30px 70px rgba(1, 8, 19, .6),
+        0 8px 22px rgba(1, 8, 19, .35),
+        0 0 0 1px rgba(88, 46, 21, .28),
+        inset 0 0 70px rgba(154, 94, 45, .12);
+      -webkit-backdrop-filter: blur(5px);
+      backdrop-filter: blur(5px);
+      scroll-margin-top: 18px;
+    }
+    .story-card::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(138, 82, 42, .26);
+      border-radius: 13px 13px 10px 10px;
+      pointer-events: none;
+    }
+    .story-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: .5;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+    }
+    .story-card > * { position: relative; z-index: 1; }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 0 0 clamp(14px, 2.2vh, 20px);
+      color: #8c4d2b;
+      font-size: clamp(.62rem, 1.6vw, .7rem);
+      font-weight: 500;
+      letter-spacing: .24em;
+      line-height: 1.3;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .eyebrow::before,
+    .eyebrow::after {
+      content: "";
+      width: clamp(22px, 7vw, 44px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(140, 77, 43, .65));
+    }
+    .eyebrow::after { transform: scaleX(-1); }
+
+    .title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 500;
+      line-height: .94;
+      letter-spacing: -.022em;
+      text-align: center;
+      color: #2c1b11;
+      text-wrap: balance;
+      font-size: clamp(2.65rem, 10.6vw, 3.65rem);
+      font-variation-settings: "opsz" 100, "SOFT" 50;
+    }
+    .title__small {
+      display: block;
+      margin-bottom: .06em;
+      font-size: .61em;
+      font-weight: 500;
+      letter-spacing: .015em;
+      color: #3b281b;
+    }
+    .title__accent {
+      display: block;
+      font-size: 1.04em;
+      font-style: italic;
+      font-weight: 600;
+      color: #9c3d20;
+      text-shadow: 0 1px 0 rgba(255, 248, 234, .72);
+    }
+
+    .ornament {
+      display: flex;
+      justify-content: center;
+      margin: clamp(14px, 2.3vh, 22px) auto clamp(16px, 2.6vh, 24px);
+      color: #a25a31;
+    }
+    .ornament svg { width: clamp(144px, 28vw, 190px); height: auto; opacity: .84; }
+
+    .story-body {
+      max-width: 34em;
+      margin-inline: auto;
+      font-family: var(--font-body);
+      font-size: clamp(1rem, 2.85vw, 1.075rem);
+      font-weight: 400;
+      line-height: 1.72;
+      color: var(--ink);
+      overflow-wrap: break-word;
+      hanging-punctuation: first allow-end;
+    }
+    .story-body p {
+      margin: 0 0 1em;
+      text-wrap: pretty;
+    }
+    .story-body p:last-child { margin-bottom: 0; }
+
+    .dropcap {
+      float: left;
+      margin: .055em .09em 0 0;
+      font-family: var(--font-display);
+      font-size: 4.15em;
+      font-weight: 600;
+      line-height: .74;
+      color: #9c3d20;
+      text-shadow: 0 1px 0 rgba(255, 248, 234, .7);
+    }
+
+    .signoff {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: clamp(22px, 3.4vh, 30px) 0 0;
+      color: #8c4a29;
+      font-family: var(--font-display);
+      font-size: clamp(.98rem, 2.8vw, 1.08rem);
+      font-style: italic;
+      font-weight: 500;
+      letter-spacing: .015em;
+      text-align: center;
+    }
+    .signoff::before,
+    .signoff::after {
+      content: "";
+      width: clamp(26px, 8vw, 46px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(140, 74, 41, .6));
+    }
+    .signoff::after { transform: scaleX(-1); }
+
+    /* ---------- Fireplace room ---------- */
+    .hearth {
+      grid-area: hearth;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: clamp(430px, 130vw, 640px);
+      margin-top: 22px;
+      overflow: hidden;
+      isolation: isolate;
+      border-top: 1px solid rgba(255, 196, 120, .28);
+      border-radius: 26px 26px 0 0;
+      background:
+        radial-gradient(ellipse 75% 55% at 50% 78%, rgba(255, 122, 32, .3), transparent 70%),
+        #24110a;
+      box-shadow:
+        0 -22px 55px rgba(1, 7, 16, .5),
+        inset 0 20px 40px rgba(0, 0, 0, .3);
+    }
+    .hearth::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 72% 46% at 50% 79%, rgba(255, 128, 36, .5), transparent 70%),
+        radial-gradient(ellipse 42% 28% at 50% 84%, rgba(255, 196, 104, .28), transparent 72%);
+      mix-blend-mode: screen;
+      animation: hearthBreath calc(2.8s * var(--motion-scale)) ease-in-out infinite alternate;
+    }
+    .room-art {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+    }
+
+    @keyframes hearthBreath {
+      0% { opacity: .58; }
+      38% { opacity: .92; }
+      62% { opacity: .68; }
+      100% { opacity: .86; }
+    }
+
+    /* ---------- Fire, bulbs, small moving parts ---------- */
+    .fire-halo {
+      transform-box: fill-box;
+      transform-origin: 50% 62%;
+      animation: haloPulse calc(2.4s * var(--motion-scale)) ease-in-out infinite alternate;
+    }
+    @keyframes haloPulse {
+      0% { opacity: .74; transform: scale(.95); }
+      40% { opacity: 1; transform: scale(1.03); }
+      70% { opacity: .86; transform: scale(.98); }
+      100% { opacity: .97; transform: scale(1.04); }
+    }
+
+    .flame {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+    }
+    .flame--back {
+      animation: flameDanceA calc(1.75s * var(--motion-scale)) ease-in-out -0.2s infinite;
+    }
+    .flame--left {
+      animation: flameDanceB calc(1.3s * var(--motion-scale)) ease-in-out -0.6s infinite;
+    }
+    .flame--right {
+      animation: flameDanceA calc(1.45s * var(--motion-scale)) ease-in-out -0.95s infinite reverse;
+    }
+    .flame--mid {
+      animation: flameDanceB calc(1.18s * var(--motion-scale)) ease-in-out -0.3s infinite;
+    }
+    .flame--core {
+      animation: flameDanceA calc(.92s * var(--motion-scale)) ease-in-out -0.5s infinite;
+    }
+    .flame--heart {
+      animation: flameDanceB calc(.74s * var(--motion-scale)) ease-in-out -0.15s infinite;
+    }
+
+    @keyframes flameDanceA {
+      0%   { transform: translateY(0) scale(1, 1) skewX(0deg); opacity: .96; }
+      22%  { transform: translateY(-2px) scale(1.045, .95) skewX(2.6deg); opacity: 1; }
+      46%  { transform: translateY(1px) scale(.95, 1.075) skewX(-2.2deg); opacity: .9; }
+      68%  { transform: translateY(-1px) scale(1.02, 1.02) skewX(1.3deg); opacity: .98; }
+      84%  { transform: translateY(1px) scale(.975, 1.035) skewX(-1.1deg); opacity: .92; }
+      100% { transform: translateY(0) scale(1.035, .97) skewX(-2.4deg); opacity: .96; }
+    }
+    @keyframes flameDanceB {
+      0%   { transform: translateY(0) scale(1, 1) skewX(0deg); opacity: .94; }
+      20%  { transform: translateY(1px) scale(.96, 1.06) skewX(-2.4deg); opacity: .88; }
+      45%  { transform: translateY(-2px) scale(1.05, .955) skewX(1.8deg); opacity: 1; }
+      70%  { transform: translateY(0) scale(.99, 1.03) skewX(2.5deg); opacity: .94; }
+      100% { transform: translateY(-1px) scale(1.035, .97) skewX(-1.4deg); opacity: .97; }
+    }
+
+    .spark {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      animation: sparkRise calc(var(--dur, 2.6s) * var(--motion-scale)) linear var(--delay, 0s) infinite;
+    }
+    @keyframes sparkRise {
+      0%   { opacity: 0; transform: translate(0, 0) scale(.55); }
+      10%  { opacity: .95; }
+      55%  { opacity: .75; }
+      100% { opacity: 0; transform: translate(var(--dx, 10px), var(--rise, -150px)) scale(.15); }
+    }
+
+    .ember {
+      animation: emberGlow calc(2.2s * var(--motion-scale)) ease-in-out var(--delay, 0s) infinite alternate;
+    }
+    @keyframes emberGlow {
+      0% { opacity: .32; }
+      45% { opacity: .95; }
+      100% { opacity: .48; }
+    }
+
+    .candle-glow {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      animation: haloPulse calc(2.1s * var(--motion-scale)) ease-in-out infinite alternate;
+    }
+    .candle-flame {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: candleDance calc(1.35s * var(--motion-scale)) ease-in-out -0.3s infinite alternate;
+    }
+    .candle-flame--core {
+      animation-duration: calc(.9s * var(--motion-scale));
+      animation-delay: -.5s;
+    }
+    @keyframes candleDance {
+      0% { transform: scale(.94, 1) skewX(-3deg); opacity: .88; }
+      50% { transform: scale(1.05, .95) skewX(2deg); opacity: 1; }
+      100% { transform: scale(1, 1.07) skewX(4deg); opacity: .92; }
+    }
+
+    .bulb {
+      animation: bulbGlow calc(2.6s * var(--motion-scale)) ease-in-out var(--delay, 0s) infinite alternate;
+    }
+    .bulb-glow {
+      animation: bulbHalo calc(2.6s * var(--motion-scale)) ease-in-out var(--delay, 0s) infinite alternate;
+    }
+    @keyframes bulbGlow {
+      0% { opacity: .55; }
+      100% { opacity: 1; }
+    }
+    @keyframes bulbHalo {
+      0% { opacity: .12; }
+      100% { opacity: .42; }
+    }
+
+    .dog-sleep {
+      transform-box: fill-box;
+      transform-origin: 46% 86%;
+      animation: dogBreath calc(4.2s * var(--motion-scale)) ease-in-out infinite alternate;
+    }
+    @keyframes dogBreath {
+      0% { transform: scale(1, 1); }
+      100% { transform: scale(1.018, .975); }
+    }
+
+    .steam {
+      fill: none;
+      stroke: #f8e8d2;
+      stroke-linecap: round;
+      stroke-width: 3;
+      opacity: .4;
+      animation: steamRise calc(3.6s * var(--motion-scale)) ease-in-out infinite;
+    }
+    .steam--two { animation-delay: -1.8s; }
+    @keyframes steamRise {
+      0% { opacity: 0; transform: translateY(6px) scaleX(.9); }
+      35% { opacity: .48; }
+      100% { opacity: 0; transform: translateY(-16px) scaleX(1.16); }
+    }
+
+    .snow-glint {
+      animation: glint calc(3.8s * var(--motion-scale)) ease-in-out var(--delay, 0s) infinite alternate;
+    }
+    @keyframes glint {
+      0% { opacity: .15; }
+      100% { opacity: .9; }
+    }
+
+    /* ---------- Footer ---------- */
+    .site-footer {
+      grid-area: footer;
+      position: relative;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 0;
+      padding: 18px max(16px, env(safe-area-inset-right, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+      background: linear-gradient(180deg, #1d0e08 0%, #160b07 100%);
+      color: rgba(246, 224, 190, .7);
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .17em;
+      line-height: 1.5;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .site-footer svg {
+      width: 12px;
+      height: 12px;
+      flex: 0 0 auto;
+      color: var(--gold);
+      opacity: .8;
+    }
+
+    /* ---------- Snow canvas ---------- */
+    #snow {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* ---------- Desktop / large tablet ---------- */
+    @media (min-width: 980px) {
+      :root {
+        --room-w: clamp(330px, 35vw, 540px);
+        --pad-x: clamp(34px, 4.5vw, 72px);
+      }
+
+      .layout {
+        display: flow-root;
+        min-height: 100dvh;
+      }
+
+      .outdoor {
+        position: fixed;
+        inset: 0 var(--room-w) 0 0;
+        width: auto;
+        height: auto;
+        z-index: 1;
+      }
+
+      .outdoor::after { height: 34%; background: linear-gradient(180deg, transparent, rgba(4, 12, 24, .34)); }
+
+      .masthead {
+        position: absolute;
+        top: 24px;
+        left: var(--pad-x);
+        right: clamp(22px, 2.5vw, 36px);
+      }
+      .brand__mark { width: 29px; height: 29px; }
+      .brand__name { font-size: 1.16rem; }
+
+      .story-card {
+        width: min(650px, calc(100vw - var(--room-w) - var(--pad-x) - 150px));
+        margin: clamp(86px, 11.5vh, 116px) 0 0 var(--pad-x);
+        padding: clamp(34px, 3.6vw, 48px) clamp(34px, 3.8vw, 52px) clamp(30px, 3.2vw, 42px);
+        border-radius: 18px;
+      }
+      .story-card::before { inset: 10px; border-radius: 11px; }
+
+      .eyebrow { margin-bottom: clamp(14px, 2vh, 20px); font-size: .7rem; letter-spacing: .27em; }
+      .title { font-size: clamp(3.05rem, 4.05vw, 3.7rem); }
+      .story-body { font-size: clamp(1.02rem, 1.16vw, 1.09rem); line-height: 1.73; }
+      .signoff { margin-top: clamp(22px, 3vh, 32px); }
+
+      .hearth {
+        position: fixed;
+        inset: 0 0 0 auto;
+        width: var(--room-w);
+        height: auto;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow:
+          -30px 0 60px rgba(0, 0, 0, .5),
+          -2px 0 0 rgba(255, 193, 117, .14),
+          inset 14px 0 24px rgba(0, 0, 0, .28);
+      }
+      .hearth::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 6;
+        width: 10px;
+        background: linear-gradient(90deg, #130905 0%, #5d3219 42%, #32170c 78%, #1d0d07 100%);
+        box-shadow: 4px 0 14px rgba(0, 0, 0, .5);
+      }
+
+      .site-footer {
+        display: inline-flex;
+        margin: 0 0 0 var(--pad-x);
+        padding: 20px 0 36px;
+        background: none;
+        color: rgba(255, 243, 224, .94);
+        font-size: .7rem;
+        text-shadow: 0 1px 2px rgba(3, 12, 25, .95), 0 2px 14px rgba(1, 7, 16, .95);
+        text-align: left;
+      }
+    }
+
+    @media (min-width: 1600px) {
+      .story-card { width: 690px; }
+      .title { font-size: 3.9rem; }
+      .story-body { font-size: 1.115rem; }
+    }
+
+    @media (max-width: 359px) {
+      .masthead { left: max(14px, env(safe-area-inset-left, 0px)); right: max(14px, env(safe-area-inset-right, 0px)); gap: 8px; }
+      .brand { gap: 7px; }
+      .brand__name { font-size: .98rem; }
+      .brand__mark { width: 22px; height: 22px; }
+      .masthead__date { letter-spacing: .1em; padding: 5px 9px; }
+      .story-card {
+        margin-left: max(10px, env(safe-area-inset-left, 0px));
+        margin-right: max(10px, env(safe-area-inset-right, 0px));
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+    }
+
+    @media (max-height: 520px) and (orientation: landscape) and (max-width: 979px) {
+      .outdoor { height: 300px; }
+      .hearth { height: 430px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#story">Skip to the story</a>
+
+  <div class="night-sky" aria-hidden="true"></div>
+  <div class="starfield" id="starfield" aria-hidden="true"></div>
+
+  <!-- Shared SVG artwork definitions -->
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden">
+    <defs>
+      <radialGradient id="o-moonGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#fbf3dd" stop-opacity=".55"/>
+        <stop offset=".3" stop-color="#cfe4ff" stop-opacity=".2"/>
+        <stop offset=".68" stop-color="#9fc7f2" stop-opacity=".07"/>
+        <stop offset="1" stop-color="#9fc7f2" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="o-moon" cx="40%" cy="36%" r="68%">
+        <stop offset="0" stop-color="#fffdf4"/>
+        <stop offset=".68" stop-color="#f5edd7"/>
+        <stop offset="1" stop-color="#d7c7a3"/>
+      </radialGradient>
+      <linearGradient id="o-mtnFar" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2c5680"/>
+        <stop offset="1" stop-color="#12304f"/>
+      </linearGradient>
+      <linearGradient id="o-mtnNear" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1a3e60"/>
+        <stop offset="1" stop-color="#0b2139"/>
+      </linearGradient>
+      <linearGradient id="o-hillBack" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#35648d"/>
+        <stop offset="1" stop-color="#153654"/>
+      </linearGradient>
+      <linearGradient id="o-hillMid" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#c9e0f5"/>
+        <stop offset=".5" stop-color="#93b9dd"/>
+        <stop offset="1" stop-color="#5f89b2"/>
+      </linearGradient>
+      <linearGradient id="o-hillFront" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f2f9ff"/>
+        <stop offset=".48" stop-color="#cfe4f7"/>
+        <stop offset="1" stop-color="#93b7db"/>
+      </linearGradient>
+      <linearGradient id="o-boughGreen" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1b585b"/>
+        <stop offset=".48" stop-color="#0f3b44"/>
+        <stop offset="1" stop-color="#08232e"/>
+      </linearGradient>
+      <linearGradient id="o-snowCap" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset=".55" stop-color="#ddebff"/>
+        <stop offset="1" stop-color="#a3c5e5"/>
+      </linearGradient>
+      <linearGradient id="o-snowClump" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset="1" stop-color="#b8d5ef"/>
+      </linearGradient>
+      <radialGradient id="o-treeHalo" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#bfe0ff" stop-opacity=".18"/>
+        <stop offset="1" stop-color="#bfe0ff" stop-opacity="0"/>
+      </radialGradient>
+
+      <!-- One snow-laden bough tier, drawn from a crown at (0,-227) -->
+      <g id="o-bough">
+        <path d="M0 -227 C24 -190 66 -150 104 -96 C96 -104 88 -94 76 -102 C62 -86 50 -96 34 -84 C20 -94 8 -86 0 -78 C-8 -86 -20 -94 -34 -84 C-50 -96 -62 -86 -76 -102 C-88 -94 -96 -104 -104 -96 C-66 -150 -24 -190 0 -227Z" fill="url(#o-boughGreen)"/>
+        <path d="M0 -206 C18 -177 52 -140 82 -104 C62 -120 38 -146 8 -170 C-12 -152 -36 -132 -58 -118 C-36 -148 -14 -178 0 -206Z" fill="#2c7774" opacity=".3"/>
+        <path d="M0 -229 C25 -192 67 -151 104 -96 C94 -106 88 -98 80 -108 C72 -118 64 -120 56 -134 C48 -146 42 -154 34 -164 C24 -176 12 -188 0 -198 C-12 -188 -24 -176 -34 -164 C-42 -154 -48 -146 -56 -134 C-64 -120 -72 -118 -80 -108 C-88 -98 -94 -106 -104 -96 C-67 -151 -25 -192 0 -229Z" fill="url(#o-snowCap)"/>
+        <ellipse cx="-62" cy="-126" rx="20" ry="9" fill="url(#o-snowClump)" transform="rotate(37 -62 -126)"/>
+        <ellipse cx="68" cy="-118" rx="19" ry="8.5" fill="url(#o-snowClump)" transform="rotate(-35 68 -118)"/>
+        <ellipse cx="-27" cy="-172" rx="17" ry="8" fill="url(#o-snowClump)" transform="rotate(49 -27 -172)"/>
+        <ellipse cx="31" cy="-168" rx="16" ry="8" fill="url(#o-snowClump)" transform="rotate(-45 31 -168)"/>
+        <ellipse cx="0" cy="-212" rx="14" ry="10" fill="#f9fcff"/>
+        <ellipse cx="-83" cy="-103" rx="10" ry="6" fill="#eaf5ff" transform="rotate(26 -83 -103)"/>
+        <ellipse cx="86" cy="-101" rx="10" ry="6" fill="#eaf5ff" transform="rotate(-24 86 -101)"/>
+        <ellipse cx="-41" cy="-94" rx="8" ry="5" fill="#d4e7fb" transform="rotate(-24 -41 -94)"/>
+        <ellipse cx="44" cy="-94" rx="8" ry="5" fill="#d4e7fb" transform="rotate(22 44 -94)"/>
+        <path d="M-88 -103 C-55 -144 -22 -176 0 -203 C24 -176 56 -143 88 -103" fill="none" stroke="#9fd7d8" stroke-width="2" opacity=".26"/>
+      </g>
+
+      <!-- Complete evergreen, trunk base at (0,0) -->
+      <g id="o-pine">
+        <rect x="-7" y="-82" width="14" height="86" rx="4" fill="#281a12"/>
+        <rect x="-7" y="-82" width="4" height="86" rx="2" fill="#573522" opacity=".6"/>
+        <use href="#o-bough" transform="translate(0 6) scale(1.02)"/>
+        <use href="#o-bough" transform="translate(0 -78) scale(.86)"/>
+        <use href="#o-bough" transform="translate(0 -148) scale(.7)"/>
+        <use href="#o-bough" transform="translate(0 -212) scale(.54)"/>
+        <use href="#o-bough" transform="translate(0 -266) scale(.39)"/>
+        <use href="#o-bough" transform="translate(0 -308) scale(.26)"/>
+        <ellipse cx="0" cy="4" rx="46" ry="10" fill="#e3f0fd" opacity=".82"/>
+        <ellipse cx="-14" cy="0" rx="22" ry="6" fill="#ffffff" opacity=".7"/>
+      </g>
+
+      <!-- Fireplace gradients and patterns -->
+      <linearGradient id="r-wallBase" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#2a140c"/>
+        <stop offset=".5" stop-color="#3d2013"/>
+        <stop offset="1" stop-color="#2a140c"/>
+      </linearGradient>
+      <pattern id="r-logs" width="600" height="62" patternUnits="userSpaceOnUse">
+        <rect width="600" height="62" fill="#3a1f12"/>
+        <rect width="600" height="5" y="0" fill="#170a05" opacity=".78"/>
+        <rect width="600" height="9" y="53" fill="#1d0d07" opacity=".8"/>
+        <path d="M0 14 Q150 9 300 14 T600 12" fill="none" stroke="#5b301b" stroke-width="2" opacity=".55"/>
+        <path d="M0 33 Q160 38 320 32 T600 35" fill="none" stroke="#22100a" stroke-width="2.5" opacity=".62"/>
+        <path d="M0 46 Q120 42 250 46 T600 45" fill="none" stroke="#4a2716" stroke-width="1.5" opacity=".45"/>
+        <ellipse cx="84" cy="23" rx="22" ry="2.4" fill="#24110a" opacity=".55"/>
+        <ellipse cx="470" cy="46" rx="28" ry="2.6" fill="#24110a" opacity=".5"/>
+      </pattern>
+      <radialGradient id="r-vignette" cx="50%" cy="72%" r="72%">
+        <stop offset="0" stop-color="#000" stop-opacity="0"/>
+        <stop offset=".55" stop-color="#000" stop-opacity=".08"/>
+        <stop offset="1" stop-color="#070301" stop-opacity=".72"/>
+      </radialGradient>
+      <linearGradient id="r-beam" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#8a5229"/>
+        <stop offset=".2" stop-color="#693b1d"/>
+        <stop offset=".75" stop-color="#4a2612"/>
+        <stop offset="1" stop-color="#2b140a"/>
+      </linearGradient>
+      <pattern id="r-brick" width="64" height="34" patternUnits="userSpaceOnUse">
+        <rect width="64" height="34" fill="#2a130c"/>
+        <rect x="1" y="1" width="30" height="14" rx="2" fill="#7a3d26"/>
+        <rect x="33" y="1" width="30" height="14" rx="2" fill="#67321e"/>
+        <rect x="-15" y="19" width="30" height="13" rx="2" fill="#70361f"/>
+        <rect x="17" y="19" width="30" height="13" rx="2" fill="#84452a"/>
+        <rect x="49" y="19" width="30" height="13" rx="2" fill="#5f2c1a"/>
+        <rect x="2" y="2" width="28" height="2" rx="1" fill="#a25e3c" opacity=".35"/>
+        <rect x="34" y="2" width="28" height="2" rx="1" fill="#9a5836" opacity=".28"/>
+        <rect x="18" y="20" width="28" height="2" rx="1" fill="#b06a44" opacity=".3"/>
+      </pattern>
+      <linearGradient id="r-windowSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#061225"/>
+        <stop offset=".55" stop-color="#102c4e"/>
+        <stop offset="1" stop-color="#28557e"/>
+      </linearGradient>
+      <clipPath id="r-windowClip"><rect x="152" y="264" width="296" height="212" rx="3"/></clipPath>
+      <radialGradient id="r-firebox" cx="50%" cy="78%" r="65%">
+        <stop offset="0" stop-color="#ff8a2e"/>
+        <stop offset=".28" stop-color="#c2420f"/>
+        <stop offset=".55" stop-color="#5e1c08"/>
+        <stop offset=".85" stop-color="#260b04"/>
+        <stop offset="1" stop-color="#110402"/>
+      </radialGradient>
+      <radialGradient id="r-fireHalo" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#ffd27a" stop-opacity=".8"/>
+        <stop offset=".35" stop-color="#ff8a2a" stop-opacity=".48"/>
+        <stop offset=".7" stop-color="#ff6a1a" stop-opacity=".17"/>
+        <stop offset="1" stop-color="#ff6a1a" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="r-candleGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#ffd884" stop-opacity=".75"/>
+        <stop offset=".5" stop-color="#ffad42" stop-opacity=".24"/>
+        <stop offset="1" stop-color="#ffad42" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="r-flameBack" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#ff5210"/>
+        <stop offset=".55" stop-color="#ff7d1c"/>
+        <stop offset="1" stop-color="#ffb437"/>
+      </linearGradient>
+      <linearGradient id="r-flameMid" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#ff8518"/>
+        <stop offset=".55" stop-color="#ffb52e"/>
+        <stop offset="1" stop-color="#ffe07a"/>
+      </linearGradient>
+      <linearGradient id="r-flameCore" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#ffcf4a"/>
+        <stop offset=".55" stop-color="#ffe993"/>
+        <stop offset="1" stop-color="#fffbe6"/>
+      </linearGradient>
+      <linearGradient id="r-floor" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3b2012"/>
+        <stop offset="1" stop-color="#1d0e08"/>
+      </linearGradient>
+      <linearGradient id="r-rug" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#933226"/>
+        <stop offset="1" stop-color="#5f1c17"/>
+      </linearGradient>
+      <radialGradient id="r-dogFur" cx="42%" cy="35%" r="75%">
+        <stop offset="0" stop-color="#e0aa6a"/>
+        <stop offset=".6" stop-color="#c38447"/>
+        <stop offset="1" stop-color="#995d2e"/>
+      </radialGradient>
+      <linearGradient id="r-stockingShade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#000" stop-opacity="0"/>
+        <stop offset="1" stop-color="#000" stop-opacity=".3"/>
+      </linearGradient>
+
+      <!-- Hanging stocking, top cuff centred at (0,0) -->
+      <g id="r-stocking">
+        <path d="M1 2 C1 -8 -8 -8 -8 -1" fill="none" stroke="#cdb99a" stroke-width="3" stroke-linecap="round"/>
+        <path d="M-14 8 H16 V55 C16 65 28 65 40 71 C54 78 54 95 38 99 C20 103 -2 95 -14 83Z" fill="currentColor"/>
+        <path d="M-14 8 H16 V55 C16 65 28 65 40 71 C54 78 54 95 38 99 C20 103 -2 95 -14 83Z" fill="url(#r-stockingShade)"/>
+        <path d="M2 30 l5 9 -5 9 -5 -9z" fill="#fff" opacity=".16"/>
+        <rect x="-17" y="0" width="36" height="16" rx="5" fill="#f4e7d2"/>
+        <path d="M-14 4 H16" stroke="#fffaf0" stroke-width="2" opacity=".8" stroke-linecap="round"/>
+        <g fill="#d9c9ae" opacity=".8">
+          <circle cx="-13" cy="2" r="2.2"/><circle cx="-5" cy="1.5" r="2"/><circle cx="3" cy="1.5" r="2.2"/><circle cx="11" cy="1.5" r="2"/><circle cx="16" cy="2" r="1.8"/>
+        </g>
+      </g>
+
+      <!-- Candle on a little brass holder, base at (0,0) -->
+      <g id="r-candle">
+        <rect x="-10" y="-9" width="20" height="9" rx="3" fill="#a97835"/>
+        <rect x="-10" y="-9" width="20" height="2.5" rx="1" fill="#e0b566"/>
+        <rect x="-6" y="-11" width="12" height="3" rx="1.5" fill="#3a1d10"/>
+        <rect x="-5" y="-44" width="10" height="34" rx="2" fill="#efd9b8"/>
+        <rect x="-5" y="-44" width="4" height="34" rx="2" fill="#fff7e8" opacity=".72"/>
+        <path d="M0 -44 V-48" stroke="#2a160d" stroke-width="1.7" stroke-linecap="round"/>
+        <circle class="candle-glow" cx="0" cy="-52" r="19" fill="url(#r-candleGlow)"/>
+        <ellipse class="candle-flame" cx="0" cy="-54" rx="4.2" ry="8" fill="#ffb22e"/>
+        <ellipse class="candle-flame candle-flame--core" cx="0" cy="-52" rx="1.8" ry="4" fill="#fff6cf"/>
+      </g>
+    </defs>
+  </svg>
+
+  <div class="layout">
+    <!-- Snowy outdoor world -->
+    <section class="outdoor" aria-hidden="true">
+      <svg class="landscape" viewBox="0 0 1000 900" preserveAspectRatio="xMaxYMax slice" focusable="false">
+        <!-- Moon and haze -->
+        <circle cx="900" cy="180" r="160" fill="url(#o-moonGlow)"/>
+        <circle cx="900" cy="180" r="67" fill="none" stroke="#f8f1dc" stroke-opacity=".14" stroke-width="1.5"/>
+        <circle cx="900" cy="180" r="45" fill="url(#o-moon)"/>
+        <g fill="#b9a987" opacity=".2">
+          <circle cx="886" cy="166" r="8"/>
+          <circle cx="915" cy="190" r="11"/>
+          <circle cx="892" cy="198" r="5"/>
+          <circle cx="911" cy="158" r="4"/>
+        </g>
+
+        <!-- Far mountain range -->
+        <path d="M0 640 L86 560 L150 598 L236 506 L306 584 L390 498 L468 592 L556 524 L636 604 L732 522 L812 592 L900 534 L1000 620 L1000 900 L0 900Z" fill="url(#o-mtnFar)" opacity=".82"/>
+        <g fill="#d3e5f8" opacity=".58">
+          <path d="M236 506 L264 552 L246 548 L234 566 L216 548 L196 556Z"/>
+          <path d="M390 498 L422 548 L402 540 L390 560 L374 542 L354 550Z"/>
+          <path d="M732 522 L760 560 L742 556 L730 574 L712 558 L694 562Z"/>
+          <path d="M900 534 L924 566 L908 562 L898 578 L882 564 L866 566Z"/>
+          <path d="M86 560 L108 588 L94 584 L84 596 L70 588 L58 590Z" opacity=".7"/>
+        </g>
+
+        <!-- Near ridge and valley haze -->
+        <path d="M0 656 C140 612 240 640 350 632 C470 622 560 588 680 604 C790 620 890 596 1000 626 L1000 900 L0 900Z" fill="url(#o-mtnNear)"/>
+        <ellipse cx="520" cy="656" rx="470" ry="34" fill="#a9cceb" opacity=".11"/>
+
+        <!-- Distant tiny pines on the ridge -->
+        <g fill="#0c263c" opacity=".8">
+          <path d="M452 642 L440 664 H464Z M452 654 L435 680 H469Z M452 668 L432 698 H472Z"/>
+          <path d="M572 626 L562 646 H582Z M572 638 L557 662 H587Z M572 652 L553 682 H591Z"/>
+          <path d="M652 608 L640 632 H664Z M652 620 L634 648 H670Z M652 636 L630 672 H674Z"/>
+          <path d="M782 608 L773 626 H791Z M782 618 L768 642 H796Z M782 630 L764 658 H800Z"/>
+          <path d="M118 626 L108 646 H128Z M118 638 L103 664 H133Z M118 650 L98 684 H138Z"/>
+        </g>
+
+        <!-- Back snow hill -->
+        <path d="M0 720 C130 678 250 700 380 708 C520 716 620 674 760 680 C870 686 940 706 1000 724 L1000 900 L0 900Z" fill="url(#o-hillBack)"/>
+        <path d="M0 733 C150 696 270 716 400 722 C540 728 640 692 770 696 C870 700 950 720 1000 736" fill="none" stroke="#c2ddf3" stroke-width="3" opacity=".35"/>
+
+        <!-- Snowy pines: back to front -->
+        <circle cx="862" cy="700" r="210" fill="url(#o-treeHalo)"/>
+        <use href="#o-pine" transform="translate(52 866) scale(.92)"/>
+        <use href="#o-pine" transform="translate(-4 888) scale(.54)"/>
+        <use href="#o-pine" transform="translate(604 836) scale(.54)" opacity=".9"/>
+        <use href="#o-pine" transform="translate(972 878) scale(.7)"/>
+        <use href="#o-pine" transform="translate(742 852) scale(.86)"/>
+        <use href="#o-pine" transform="translate(688 878) scale(.34)"/>
+        <use href="#o-pine" transform="translate(930 886) scale(.3)"/>
+        <use href="#o-pine" transform="translate(862 868) scale(1.2)"/>
+
+        <!-- Rolling snow in front -->
+        <path d="M0 838 C120 806 260 822 390 842 C520 862 620 838 770 832 C870 828 950 842 1000 858 L1000 900 L0 900Z" fill="url(#o-hillMid)"/>
+        <path d="M0 864 C130 834 260 854 390 868 C520 882 630 854 760 852 C870 850 950 862 1000 876 L1000 900 L0 900Z" fill="url(#o-hillFront)"/>
+        <g fill="none" stroke="#709bc7" stroke-linecap="round" opacity=".42">
+          <path d="M624 858 C700 842 788 842 856 852" stroke-width="4"/>
+          <path d="M760 886 C824 876 888 878 944 886" stroke-width="5"/>
+          <path d="M70 874 C126 864 178 868 228 878" stroke-width="4"/>
+          <path d="M436 880 C482 872 528 874 568 882" stroke-width="4"/>
+        </g>
+        <g fill="#ffffff">
+          <circle class="snow-glint" cx="806" cy="866" r="2.4" style="--delay:-.4s"/>
+          <circle class="snow-glint" cx="892" cy="880" r="1.8" style="--delay:-1.8s"/>
+          <circle class="snow-glint" cx="736" cy="878" r="1.7" style="--delay:-2.7s"/>
+          <circle class="snow-glint" cx="958" cy="862" r="2.1" style="--delay:-1.1s"/>
+          <circle class="snow-glint" cx="668" cy="868" r="1.6" style="--delay:-3.1s"/>
+          <circle class="snow-glint" cx="98" cy="878" r="1.8" style="--delay:-2.2s"/>
+        </g>
+      </svg>
+    </section>
+
+    <header class="masthead">
+      <a class="brand" href="#story" aria-label="Willow Lane — go to the story">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path d="M16 2.2l2.9 8.4 8.4-2.2-5.7 6.6 6.8 5.4-8.6-.7L16 29l-3.8-9.3-8.6.7 6.8-5.4L4.7 8.4l8.4 2.2z" fill="currentColor" opacity=".95"/>
+          <path d="M16 8.2l1.2 5.2 5.1 1.2-5.1 1.2-1.2 5.2-1.2-5.2-5.1-1.2 5.1-1.2z" fill="#fff8e5"/>
+        </svg>
+        <span class="brand__name">Willow Lane</span>
+      </a>
+      <span class="masthead__date">Christmas Eve</span>
+    </header>
+
+    <!-- The story -->
+    <article class="story-card" id="story" aria-labelledby="story-title">
+      <p class="eyebrow">A Christmas Story</p>
+      <h1 class="title" id="story-title">
+        <span class="title__small">The Smallest</span>
+        <span class="title__accent">Lantern</span>
+      </h1>
+
+      <div class="ornament" aria-hidden="true">
+        <svg viewBox="0 0 190 24" fill="none" focusable="false">
+          <path d="M4 12h58" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity=".7"/>
+          <path d="M128 12h58" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity=".7"/>
+          <circle cx="68" cy="12" r="2" fill="currentColor" opacity=".75"/>
+          <circle cx="122" cy="12" r="2" fill="currentColor" opacity=".75"/>
+          <path d="M95 2.5l2.6 6.9 6.9 2.6-6.9 2.6L95 21.5l-2.6-6.9L85.5 12l6.9-2.6z" fill="currentColor"/>
+          <path d="M78 12c2.8-3.4 5.4-4.7 7.4-4.9M112 12c-2.8 3.4-5.4 4.7-7.4 4.9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".55"/>
+        </svg>
+      </div>
+
+      <div class="story-body">
+        <p><span class="dropcap">O</span>n Christmas Eve, Willow Lane smelled of cinnamon and snow. Inside the little blue house at number nine, Theo sat on the stairs in his socks, counting the coins in his coat pocket: seven pennies, a button, and a smooth gray stone he had kept since summer.</p>
+
+        <p>His mother sent him to the corner shop for one last thing&mdash;a jar of honey for Christmas morning. Snow was already up to his bootlaces, and every window glowed like a lantern. Through the Baileys&rsquo; glass he saw a goose, a tower of oranges, and a tree whose star brushed the ceiling. Their own tree was a brave branch from the yard, dressed in paper stars and one silver bell from his grandmother.</p>
+
+        <p>At the shop, Theo set the honey on the counter while old Mr. Abernathy counted out his change. The shopkeeper&rsquo;s hands were red from the cold, and the shop was empty. &ldquo;Home to your family now,&rdquo; he said. &ldquo;Mind the ice by the church.&rdquo;</p>
+
+        <p>Theo was halfway home when he heard a small, cracked sound, like a bell left out in the cold. On the bench by the bus stop sat a stray dog, thin as a broom, with snow on its whiskers and one ear folded over. It looked at Theo, then at the brown paper bag in his hand, then quickly away, as if it had learned not to hope too loudly.</p>
+
+        <p>Theo thought of the honey. He thought of his mother&rsquo;s face if he came home empty-handed. Then he sat down in the snow, opened the bag, and unwrapped the bread she had tucked beside the jar. The dog ate half the loaf in three careful bites, then leaned its warm weight against Theo&rsquo;s knee. &ldquo;Merry Christmas,&rdquo; Theo whispered, and gave it his gray stone, too.</p>
+
+        <p>At home, his mother listened without a word. Then she kissed his head, wrapped a blanket around his shoulders, and picked up the jar of honey. &ldquo;Come on,&rdquo; she said. &ldquo;I have a feeling someone is waiting for a proper Christmas.&rdquo;</p>
+
+        <p>The dog was still on the bench, wearing a crown of snow. When it saw Theo, its tail swept a clean arc across the seat. His mother knelt, spread the blanket over its narrow back, and set down a saucer of warm bread and honey. From the corner shop came a jingle; Mr. Abernathy crossed the street with a basket of oranges and a red ribbon. &ldquo;For the guest of honor,&rdquo; he said. &ldquo;And for the boy who shared his supper.&rdquo;</p>
+
+        <p>They named the dog Pip, because he followed them home one happy step at a time. By midnight he was asleep on the hearthrug, paws twitching toward some bright dream. The branch in the corner wore its silver bell and a new red ribbon. Outside, snow kept falling on Willow Lane, but every window glowed like a lantern&mdash;and number nine glowed brightest of all.</p>
+      </div>
+
+      <p class="signoff">Merry Christmas</p>
+    </article>
+
+    <!-- Cozy cabin interior -->
+    <section class="hearth" aria-hidden="true">
+      <svg class="room-art" viewBox="0 0 600 1000" preserveAspectRatio="xMidYMax slice" focusable="false">
+        <!-- Log wall -->
+        <rect width="600" height="1000" fill="url(#r-wallBase)"/>
+        <rect width="600" height="1000" fill="url(#r-logs)"/>
+        <rect width="600" height="1000" fill="url(#r-vignette)"/>
+
+        <!-- Evergreen garland with fairy lights -->
+        <g fill="none" stroke-linecap="round">
+          <path d="M-24 42 C 72 134 200 160 300 130 C 400 160 528 134 624 42" stroke="#0c241a" stroke-width="27"/>
+          <path d="M-24 42 C 72 134 200 160 300 130 C 400 160 528 134 624 42" stroke="#1a4a33" stroke-width="15" stroke-dasharray="1 15"/>
+          <path d="M-24 36 C 74 124 200 148 300 118 C 400 148 526 124 624 36" stroke="#347451" stroke-width="3.2" stroke-dasharray="1 10" opacity=".82"/>
+          <path d="M108 130 l-12 18 M114 132 l3 19 M120 128 l15 13 M204 145 l-10 18 M211 146 l4 19 M218 143 l15 12 M292 135 l-8 18 M300 136 l2 19 M307 134 l12 15 M386 146 l-10 18 M393 145 l5 19 M400 141 l15 12 M492 128 l-11 18 M498 130 l4 18 M505 126 l14 12" stroke="#2c6848" stroke-width="4"/>
+          <path d="M56 88 l-10 13 M62 92 l2 16 M486 108 l-10 14 M520 92 l2 16" stroke="#3c7e59" stroke-width="3" opacity=".85"/>
+        </g>
+        <g fill="#c32f27">
+          <circle cx="134" cy="137" r="4"/><circle cx="176" cy="140" r="3"/><circle cx="236" cy="148" r="3.5"/>
+          <circle cx="352" cy="146" r="3.2"/><circle cx="448" cy="143" r="4"/><circle cx="474" cy="124" r="3"/>
+          <circle cx="82" cy="112" r="3.2"/><circle cx="540" cy="90" r="3.4"/>
+        </g>
+        <g>
+          <circle class="bulb-glow" cx="52" cy="88" r="15" fill="#ffb54a" style="--delay:-.2s"/>
+          <circle class="bulb" cx="52" cy="88" r="5" fill="#ffe4a2" style="--delay:-.2s"/>
+          <circle class="bulb-glow" cx="128" cy="132" r="15" fill="#ffb54a" style="--delay:-1.1s"/>
+          <circle class="bulb" cx="128" cy="132" r="5" fill="#ffe4a2" style="--delay:-1.1s"/>
+          <circle class="bulb-glow" cx="200" cy="149" r="15" fill="#ffb54a" style="--delay:-.7s"/>
+          <circle class="bulb" cx="200" cy="149" r="5" fill="#ffe4a2" style="--delay:-.7s"/>
+          <circle class="bulb-glow" cx="268" cy="143" r="15" fill="#ffb54a" style="--delay:-1.8s"/>
+          <circle class="bulb" cx="268" cy="143" r="5" fill="#ffe4a2" style="--delay:-1.8s"/>
+          <circle class="bulb-glow" cx="334" cy="146" r="15" fill="#ffb54a" style="--delay:-.5s"/>
+          <circle class="bulb" cx="334" cy="146" r="5" fill="#ffe4a2" style="--delay:-.5s"/>
+          <circle class="bulb-glow" cx="404" cy="150" r="15" fill="#ffb54a" style="--delay:-1.4s"/>
+          <circle class="bulb" cx="404" cy="150" r="5" fill="#ffe4a2" style="--delay:-1.4s"/>
+          <circle class="bulb-glow" cx="472" cy="139" r="15" fill="#ffb54a" style="--delay:-2.1s"/>
+          <circle class="bulb" cx="472" cy="139" r="5" fill="#ffe4a2" style="--delay:-2.1s"/>
+          <circle class="bulb-glow" cx="544" cy="92" r="15" fill="#ffb54a" style="--delay:-.9s"/>
+          <circle class="bulb" cx="544" cy="92" r="5" fill="#ffe4a2" style="--delay:-.9s"/>
+        </g>
+        <!-- Bow at garland centre -->
+        <g transform="translate(300 128)">
+          <path d="M0 0 C-10 -18 -34 -22 -36 -4 C-34 10 -14 10 0 0Z" fill="#8f2a22"/>
+          <path d="M0 0 C10 -18 34 -22 36 -4 C34 10 14 10 0 0Z" fill="#a63329"/>
+          <path d="M-2 2 C-10 16 -22 22 -30 20 M2 2 C12 16 24 22 32 18" stroke="#7c221c" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <circle cx="0" cy="0" r="7" fill="#b93d31"/>
+        </g>
+
+        <!-- Floor and hearth rug -->
+        <rect x="0" y="898" width="600" height="6" fill="#120804"/>
+        <rect x="0" y="904" width="600" height="96" fill="url(#r-floor)"/>
+        <g stroke="#120805" stroke-width="2.5" opacity=".7">
+          <path d="M20 904 L-6 1000 M120 904 L102 1000 M220 904 L214 1000 M320 904 L326 1000 M420 904 L438 1000 M520 904 L550 1000"/>
+        </g>
+        <g stroke="#6b3b1e" stroke-width="1.5" opacity=".3">
+          <path d="M76 904 L58 1000 M170 904 L158 1000 M270 904 L268 1000 M370 904 L378 1000 M470 904 L494 1000 M570 904 L602 1000"/>
+        </g>
+        <g>
+          <path d="M92 930 L508 930 L560 994 L40 994Z" fill="url(#r-rug)" stroke="#3b130f" stroke-width="3"/>
+          <path d="M110 938 L490 938 L528 986 L72 986Z" fill="none" stroke="#d2a052" stroke-width="2.4" opacity=".72"/>
+          <path d="M124 946 L476 946 L506 978 L94 978Z" fill="none" stroke="#e6bf7c" stroke-width="1.2" opacity=".42" stroke-dasharray="7 7"/>
+          <g fill="#d2a052" opacity=".55">
+            <path d="M300 952 l10 12 -10 12 -10 -12z"/>
+            <path d="M232 953 l7 9 -7 9 -7 -9z"/>
+            <path d="M368 953 l7 9 -7 9 -7 -9z"/>
+          </g>
+          <g stroke="#e6bf7c" stroke-width="2" opacity=".4" stroke-linecap="round">
+            <path d="M88 934 v-8 M86 934 h8 M512 934 v-8 M508 934 h8 M42 990 l-5 7 M46 990 l3 7 M556 990 l5 7 M552 990 l-3 7"/>
+          </g>
+        </g>
+
+        <!-- Window looking onto the snowy pines -->
+        <g>
+          <rect x="132" y="250" width="352" height="260" rx="14" fill="#0c0503" opacity=".5"/>
+          <rect x="126" y="242" width="348" height="258" rx="14" fill="url(#r-beam)" stroke="#8e5a33" stroke-opacity=".45" stroke-width="2"/>
+          <rect x="152" y="264" width="296" height="212" rx="3" fill="url(#r-windowSky)"/>
+          <g clip-path="url(#r-windowClip)">
+            <g fill="#f5f8ff">
+              <circle cx="184" cy="292" r="1.5" opacity=".8"/>
+              <circle cx="218" cy="310" r="1.1" opacity=".65"/>
+              <circle cx="246" cy="282" r="1.7" opacity=".9"/>
+              <circle cx="280" cy="302" r="1.1" opacity=".6"/>
+              <circle cx="322" cy="286" r="1.4" opacity=".8"/>
+              <circle cx="352" cy="314" r="1.1" opacity=".65"/>
+              <circle cx="420" cy="292" r="1.3" opacity=".75"/>
+              <circle cx="430" cy="334" r="1" opacity=".55"/>
+              <circle cx="198" cy="338" r="1" opacity=".55"/>
+            </g>
+            <circle cx="398" cy="306" r="34" fill="#f5e5b8" opacity=".14"/>
+            <circle cx="398" cy="306" r="20" fill="#f7efd8"/>
+            <circle cx="392" cy="301" r="4" fill="#d8c9a7" opacity=".4"/>
+            <circle cx="405" cy="312" r="3" fill="#d8c9a7" opacity=".35"/>
+            <path d="M152 448 C188 428 224 436 256 430 C302 420 344 436 380 430 C408 426 430 436 448 446 V476 H152Z" fill="#173956"/>
+            <!-- Window pines -->
+            <g fill="#0a2236">
+              <path d="M208 462 L190 462 L208 424 L226 462Z M208 442 L194 442 L208 410 L222 442Z M208 422 L198 422 L208 398 L218 422Z"/>
+              <path d="M330 458 L306 458 L330 408 L354 458Z M330 432 L312 432 L330 390 L348 432Z M330 408 L316 408 L330 376 L344 408Z"/>
+              <path d="M398 452 L380 452 L398 416 L416 452Z M398 434 L386 434 L398 406 L410 434Z"/>
+              <rect x="205" y="460" width="6" height="12" fill="#081a2a"/>
+              <rect x="326" y="456" width="8" height="14" fill="#081a2a"/>
+              <rect x="395" y="450" width="6" height="12" fill="#081a2a"/>
+            </g>
+            <g fill="#d9eafb" opacity=".62">
+              <path d="M208 398 l6.5 14 h-13z M208 424 l8 17 h-16z M208 444 l6 12 h-12z"/>
+              <path d="M330 376 l8.5 16 h-17z M330 404 l10.5 19 h-21z M330 434 l8 15 h-16z"/>
+              <path d="M398 406 l7 14 h-14z M398 428 l6.5 13 h-13z"/>
+            </g>
+            <path d="M152 464 C214 446 260 452 304 458 C350 464 398 448 448 458 V476 H152Z" fill="#c9e0f6"/>
+            <path d="M152 468 C220 456 270 462 320 464 C370 466 414 458 448 462" fill="none" stroke="#87aad0" stroke-width="3" opacity=".45"/>
+            <g fill="#ffffff" opacity=".75">
+              <circle cx="176" cy="348" r="2"/><circle cx="240" cy="364" r="1.6"/><circle cx="292" cy="338" r="1.8"/>
+              <circle cx="356" cy="356" r="1.5"/><circle cx="422" cy="366" r="2"/><circle cx="266" cy="390" r="1.4"/>
+            </g>
+          </g>
+          <!-- Glass sheen -->
+          <path d="M164 270 H206 L176 450 H158 V278 Q158 270 164 270Z" fill="#ffffff" opacity=".055"/>
+          <!-- Mullions -->
+          <rect x="296" y="264" width="8" height="212" fill="#3d2011"/>
+          <rect x="150" y="366" width="300" height="8" fill="#3d2011"/>
+          <rect x="296" y="264" width="2" height="212" fill="#8a5630" opacity=".5"/>
+          <rect x="150" y="366" width="300" height="2" fill="#8a5630" opacity=".5"/>
+          <rect x="152" y="264" width="296" height="212" rx="3" fill="none" stroke="#1c0c06" stroke-width="5" opacity=".85"/>
+          <rect x="112" y="496" width="376" height="17" rx="4" fill="url(#r-beam)"/>
+          <rect x="112" y="496" width="376" height="3.5" rx="2" fill="#b77c49" opacity=".5"/>
+          <rect x="112" y="509" width="376" height="4" rx="2" fill="#1a0b05" opacity=".6"/>
+        </g>
+
+        <!-- Fireplace brick surround -->
+        <g>
+          <rect x="78" y="558" width="444" height="350" rx="9" fill="#0e0502" opacity=".55"/>
+          <path d="M86 562 H514 V898 H86Z" fill="url(#r-brick)" stroke="#28110a" stroke-width="4"/>
+          <path d="M88 564 H512" stroke="#d58a59" stroke-width="2" opacity=".24"/>
+          <path d="M280 558 H320 L312 606 H288Z" fill="#8c5033" stroke="#35180d" stroke-width="2"/>
+          <path d="M288 564 H312 L307 600 H293Z" fill="none" stroke="#d28f5e" stroke-width="1.5" opacity=".38"/>
+          <!-- Firebox arch -->
+          <path d="M160 892 V724 C160 676 218 640 300 628 C382 640 440 676 440 724 V892Z" fill="#0e0402"/>
+          <path d="M176 892 V728 C176 688 226 656 300 645 C374 656 424 688 424 728 V892Z" fill="url(#r-firebox)"/>
+          <path d="M176 892 V728 C176 688 226 656 300 645 C374 656 424 688 424 728 V892" fill="none" stroke="#ff9a45" stroke-width="2" opacity=".22"/>
+          <!-- Inner brick hints -->
+          <g fill="#3c170b" opacity=".6">
+            <rect x="177" y="748" width="22" height="12" rx="2"/>
+            <rect x="177" y="792" width="22" height="12" rx="2"/>
+            <rect x="177" y="836" width="22" height="12" rx="2"/>
+            <rect x="401" y="748" width="22" height="12" rx="2"/>
+            <rect x="401" y="792" width="22" height="12" rx="2"/>
+            <rect x="401" y="836" width="22" height="12" rx="2"/>
+            <rect x="226" y="668" width="24" height="11" rx="2"/>
+            <rect x="350" y="668" width="24" height="11" rx="2"/>
+          </g>
+        </g>
+
+        <!-- Warm halo from the fire -->
+        <ellipse class="fire-halo" cx="300" cy="792" rx="265" ry="238" fill="url(#r-fireHalo)"/>
+
+        <!-- Mantel shelf and corbels -->
+        <g>
+          <path d="M76 548 H98 V592 Q98 608 82 613 V548Z" fill="#3a1d0e"/>
+          <path d="M524 548 H502 V592 Q502 608 518 613 V548Z" fill="#3a1d0e"/>
+          <path d="M80 556 H94 M520 556 H506" stroke="#8b5530" stroke-width="2" opacity=".5" stroke-linecap="round"/>
+          <rect x="32" y="520" width="536" height="28" rx="6" fill="url(#r-beam)"/>
+          <rect x="32" y="520" width="536" height="5" rx="2.5" fill="#b67b48" opacity=".55"/>
+          <path d="M46 534 H554" stroke="#34190c" stroke-width="1.8" opacity=".55" stroke-linecap="round"/>
+          <rect x="32" y="543" width="536" height="6" rx="3" fill="#190b06" opacity=".62"/>
+        </g>
+
+        <!-- Stockings hung by the fire -->
+        <use href="#r-stocking" x="120" y="546" style="color:#b52822"/>
+        <use href="#r-stocking" x="194" y="551" style="color:#2f5d45" transform="translate(0 1)"/>
+        <use href="#r-stocking" x="406" y="550" style="color:#e2d0b0"/>
+        <use href="#r-stocking" x="480" y="545" style="color:#a92822"/>
+
+        <!-- Mantel greenery and berries -->
+        <g fill="none" stroke-linecap="round">
+          <path d="M106 519 Q142 511 182 521" stroke="#1d4b32" stroke-width="5"/>
+          <path d="M112 517 l-5 -11 M122 515 l-1 -13 M133 514 l3 -13 M145 514 l6 -11 M157 516 l9 -9 M168 517 l10 -6" stroke="#2f6c48" stroke-width="3"/>
+          <path d="M418 521 Q458 511 494 519" stroke="#1d4b32" stroke-width="5"/>
+          <path d="M426 518 l-7 -9 M438 515 l-2 -12 M450 514 l2 -13 M462 514 l7 -11 M475 516 l9 -9 M486 517 l10 -5" stroke="#2f6c48" stroke-width="3"/>
+        </g>
+        <g fill="#c53027">
+          <circle cx="118" cy="514" r="3.2"/><circle cx="140" cy="512" r="2.6"/><circle cx="160" cy="512" r="3"/><circle cx="176" cy="518" r="2.4"/>
+          <circle cx="432" cy="515" r="2.8"/><circle cx="452" cy="510" r="3.1"/><circle cx="472" cy="512" r="2.5"/><circle cx="488" cy="516" r="3"/>
+        </g>
+
+        <!-- Candle pairs -->
+        <use href="#r-candle" transform="translate(74 520) scale(.88)"/>
+        <use href="#r-candle" transform="translate(97 520) scale(1.12)"/>
+        <use href="#r-candle" transform="translate(505 520) scale(1.08)"/>
+        <use href="#r-candle" transform="translate(528 520) scale(.84)"/>
+
+        <!-- Mantel clock -->
+        <g>
+          <path d="M278 521 V502 Q278 480 300 480 Q322 480 322 502 V521Z" fill="#4a2814" stroke="#281208" stroke-width="2.5"/>
+          <path d="M292 480 Q300 468 308 480" fill="#4a2814" stroke="#281208" stroke-width="2.5"/>
+          <rect x="273" y="518" width="54" height="9" rx="3" fill="#5f341a"/>
+          <circle cx="300" cy="503" r="16.5" fill="#f3e4c6" stroke="#c18a4a" stroke-width="3"/>
+          <circle cx="300" cy="503" r="16.5" fill="none" stroke="#7c4a24" stroke-width="1" opacity=".5"/>
+          <g stroke="#3a2418" stroke-linecap="round">
+            <path d="M300 503 L293 491" stroke-width="2"/>
+            <path d="M300 503 L301 493" stroke-width="2.4"/>
+            <circle cx="300" cy="503" r="2" fill="#3a2418" stroke="none"/>
+          </g>
+          <g fill="#8a5a30" opacity=".75">
+            <circle cx="300" cy="492" r="1"/><circle cx="311" cy="503" r="1"/><circle cx="300" cy="514" r="1"/><circle cx="289" cy="503" r="1"/>
+          </g>
+        </g>
+
+        <!-- Back logs -->
+        <g>
+          <rect x="218" y="858" width="168" height="26" rx="13" fill="#351a0e" transform="rotate(-5 302 871)"/>
+          <rect x="228" y="846" width="146" height="24" rx="12" fill="#452312" transform="rotate(6 301 858)"/>
+          <path d="M238 856 Q300 848 366 856" fill="none" stroke="#7d4827" stroke-width="3" opacity=".5" stroke-linecap="round"/>
+          <path d="M226 866 Q300 858 378 864" fill="none" stroke="#6d3c20" stroke-width="2.5" opacity=".45" stroke-linecap="round"/>
+          <ellipse class="ember" cx="382" cy="868" rx="7" ry="10" fill="#ff8126" style="--delay:-.4s"/>
+          <ellipse class="ember" cx="383" cy="868" rx="3.2" ry="5.2" fill="#ffe07a" style="--delay:-.4s"/>
+        </g>
+
+        <!-- Fire -->
+        <g transform="translate(300 877)">
+          <g class="flame flame--back">
+            <path d="M4 4 C-22 10 -56 -4 -54 -38 C-52 -62 -34 -70 -26 -94 C-20 -112 -8 -118 -2 -138 C8 -120 22 -110 26 -88 C30 -74 40 -70 46 -82 C58 -58 62 -20 42 -4 C30 6 16 6 4 4Z" fill="url(#r-flameBack)"/>
+          </g>
+          <g transform="translate(-38 2) scale(.72)">
+            <g class="flame flame--left">
+              <path d="M0 2 C-24 6 -38 -14 -32 -36 C-28 -52 -14 -58 -10 -76 C-2 -64 8 -56 12 -38 C18 -18 12 2 0 2Z" fill="#ff6c18"/>
+              <path d="M0 0 C-13 3 -20 -10 -16 -24 C-13 -34 -5 -40 -3 -52 C2 -44 8 -36 8 -25 C10 -13 7 0 0 0Z" fill="#ffc447" opacity=".85"/>
+            </g>
+          </g>
+          <g transform="translate(45 2) scale(.64)">
+            <g class="flame flame--right">
+              <path d="M0 2 C-24 6 -38 -14 -32 -36 C-28 -52 -14 -58 -10 -76 C-2 -64 8 -56 12 -38 C18 -18 12 2 0 2Z" fill="#ff7a1e"/>
+              <path d="M0 0 C-13 3 -20 -10 -16 -24 C-13 -34 -5 -40 -3 -52 C2 -44 8 -36 8 -25 C10 -13 7 0 0 0Z" fill="#ffd05a" opacity=".85"/>
+            </g>
+          </g>
+          <g class="flame flame--mid">
+            <path d="M0 4 C-30 8 -44 -12 -38 -38 C-34 -54 -18 -64 -12 -86 C-6 -100 2 -108 4 -122 C10 -104 26 -94 28 -70 C30 -52 42 -38 34 -18 C28 -2 14 2 0 4Z" fill="url(#r-flameMid)"/>
+          </g>
+          <g transform="translate(2 1) scale(.82)">
+            <g class="flame flame--core">
+              <path d="M2 2 C-18 4 -28 -12 -22 -32 C-18 -46 -6 -54 -2 -72 C2 -62 12 -54 14 -38 C18 -22 16 -6 2 2Z" fill="url(#r-flameCore)"/>
+            </g>
+          </g>
+          <g transform="translate(2 0) scale(.72)">
+            <g class="flame flame--heart">
+              <path d="M2 0 C-10 2 -14 -10 -10 -24 C-8 -34 0 -40 2 -52 C6 -42 10 -34 10 -24 C12 -12 10 -2 2 0Z" fill="#fff8dc"/>
+            </g>
+          </g>
+          <!-- Rising sparks -->
+          <g fill="#ffd77a">
+            <circle class="spark" cx="-22" cy="-62" r="2.4" style="--dx:-20px; --rise:-135px; --dur:2.9s; --delay:0s"/>
+            <circle class="spark" cx="8" cy="-86" r="2" style="--dx:14px; --rise:-150px; --dur:3.4s; --delay:-.9s"/>
+            <circle class="spark" cx="24" cy="-56" r="2.6" style="--dx:24px; --rise:-125px; --dur:2.6s; --delay:-1.7s"/>
+            <circle class="spark" cx="-6" cy="-102" r="1.8" style="--dx:-10px; --rise:-140px; --dur:3.1s; --delay:-2.3s"/>
+            <circle class="spark" cx="34" cy="-72" r="1.9" style="--dx:16px; --rise:-130px; --dur:3.7s; --delay:-.4s"/>
+            <circle class="spark" cx="-34" cy="-44" r="2" style="--dx:-26px; --rise:-115px; --dur:2.4s; --delay:-1.2s"/>
+          </g>
+        </g>
+
+        <!-- Front log and glowing embers -->
+        <g>
+          <rect x="242" y="868" width="118" height="24" rx="12" fill="#2c140a"/>
+          <path d="M252 875 Q300 870 348 876" fill="none" stroke="#693a1f" stroke-width="2.5" opacity=".6" stroke-linecap="round"/>
+          <g class="ember" style="--delay:-.7s">
+            <path d="M272 878 l6 5 -4 6 M300 874 l7 4 -5 7 M326 879 l5 5 -4 6" fill="none" stroke="#ff9a3a" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>
+          </g>
+          <ellipse class="ember" cx="354" cy="880" rx="6" ry="9" fill="#ff7e24" style="--delay:-.2s"/>
+          <ellipse class="ember" cx="354" cy="880" rx="2.8" ry="4.6" fill="#ffdf7a" style="--delay:-.2s"/>
+        </g>
+
+        <!-- Hearth stone -->
+        <g>
+          <rect x="58" y="890" width="484" height="22" rx="6" fill="#3d2e2a"/>
+          <rect x="58" y="890" width="484" height="5" rx="2.5" fill="#8a6c5d" opacity=".6"/>
+          <path d="M78 899 H522" stroke="#241713" stroke-width="2" opacity=".65" stroke-linecap="round"/>
+          <rect x="70" y="908" width="460" height="8" rx="4" fill="#0c0604" opacity=".65"/>
+        </g>
+
+        <!-- Warm mug on the hearth -->
+        <g>
+          <g fill="none" stroke-linecap="round">
+            <path class="steam" d="M86 842 C80 832 92 826 86 814"/>
+            <path class="steam steam--two" d="M98 842 C92 833 103 827 98 817"/>
+          </g>
+          <path d="M108 850 C126 850 126 872 108 872" fill="none" stroke="#d9c8ad" stroke-width="6" stroke-linecap="round"/>
+          <rect x="78" y="844" width="32" height="44" rx="6" fill="#e8d7bc"/>
+          <rect x="78" y="844" width="12" height="44" rx="6" fill="#fff5e4" opacity=".55"/>
+          <rect x="78" y="858" width="32" height="7" fill="#a52c24"/>
+          <ellipse cx="94" cy="845" rx="15" ry="4.5" fill="#f7ecda"/>
+          <ellipse cx="94" cy="846" rx="11.5" ry="3" fill="#5d2c16"/>
+        </g>
+
+        <!-- Pip the dog, asleep on the rug -->
+        <g class="dog-sleep">
+          <ellipse cx="404" cy="966" rx="86" ry="13" fill="#0b0402" opacity=".35"/>
+          <!-- Tail curled round -->
+          <path d="M458 950 C486 938 470 916 440 921 C428 923 420 930 414 936" fill="none" stroke="#b87b42" stroke-width="15" stroke-linecap="round"/>
+          <path d="M458 947 C478 938 466 921 442 925" fill="none" stroke="#e0ac70" stroke-width="4" stroke-linecap="round" opacity=".4"/>
+          <!-- Body -->
+          <path d="M356 944 C356 920 382 908 412 908 C446 908 468 924 468 946 C468 964 444 972 410 972 C378 972 356 964 356 944Z" fill="url(#r-dogFur)"/>
+          <path d="M398 912 C422 908 448 916 458 932 C440 926 418 928 404 938 C394 932 392 918 398 912Z" fill="#9a5c2f" opacity=".5"/>
+          <!-- Brighter fire rim -->
+          <path d="M394 911 C422 907 449 916 462 934" fill="none" stroke="#ffc77c" stroke-width="2.4" opacity=".45" stroke-linecap="round"/>
+          <!-- Front paws -->
+          <ellipse cx="344" cy="966" rx="18" ry="7.5" fill="#eac18b"/>
+          <ellipse cx="364" cy="970" rx="15" ry="6.5" fill="#d8a66c"/>
+          <!-- Head -->
+          <ellipse cx="349" cy="946" rx="29" ry="25" fill="url(#r-dogFur)"/>
+          <ellipse cx="334" cy="957" rx="17" ry="11.5" fill="#f0c792"/>
+          <ellipse cx="326" cy="953" rx="5.4" ry="4.2" fill="#2a160d"/>
+          <path d="M322 960 Q328 964 335 961" fill="none" stroke="#5c351d" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M341 939 Q347 944 353 939" fill="none" stroke="#3c2415" stroke-width="2.4" stroke-linecap="round"/>
+          <!-- Floppy ear -->
+          <path d="M349 926 C332 925 323 941 331 961 C343 960 354 946 354 931 C354 927 352 926 349 926Z" fill="#9b5c2f"/>
+          <path d="M346 931 C336 933 331 944 334 955" fill="none" stroke="#c88a50" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+          <!-- Collar with bell -->
+          <path d="M360 936 Q372 944 386 937" fill="none" stroke="#a12820" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="372" cy="943" r="4" fill="#f2c477"/>
+          <circle cx="371" cy="942" r="1.5" fill="#fff2c8" opacity=".85"/>
+        </g>
+      </svg>
+    </section>
+
+    <footer class="site-footer">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 1.5l2.2 6.3 6.3-2.2-4.4 5 5 4-6.4-.5L12 22.5l-2.7-8.4-6.4.5 5-4-4.4-5 6.3 2.2z" fill="currentColor"/>
+      </svg>
+      <span>Willow Lane &middot; Christmas Eve</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 1.5l2.2 6.3 6.3-2.2-4.4 5 5 4-6.4-.5L12 22.5l-2.7-8.4-6.4.5 5-4-4.4-5 6.3 2.2z" fill="currentColor"/>
+      </svg>
+    </footer>
+  </div>
+
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      /* ---------- Static, gently twinkling stars ---------- */
+      const starfield = document.getElementById("starfield");
+      if (starfield) {
+        const makeRandom = (seed) => () => {
+          seed |= 0;
+          seed = (seed + 0x6D2B79F5) | 0;
+          let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+        const random = makeRandom(1225);
+        const count = window.innerWidth < 640 ? 46 : 82;
+        const fragment = document.createDocumentFragment();
+        for (let i = 0; i < count; i += 1) {
+          const star = document.createElement("span");
+          const bright = random() > 0.86;
+          star.className = bright ? "star star--bright" : "star";
+          const top = Math.pow(random(), 1.25) * 78;
+          star.style.left = `${(random() * 98 + 1).toFixed(2)}%`;
+          star.style.top = `${top.toFixed(2)}%`;
+          star.style.setProperty("--s", `${(bright ? 2.6 : 0.9 + random() * 1.9).toFixed(2)}px`);
+          star.style.setProperty("--o", `${(bright ? 0.92 : 0.3 + random() * 0.55).toFixed(2)}`);
+          star.style.setProperty("--d", `${(2.8 + random() * 4.6).toFixed(2)}s`);
+          star.style.setProperty("--delay", `${(-random() * 6).toFixed(2)}s`);
+          fragment.appendChild(star);
+        }
+        starfield.appendChild(fragment);
+      }
+
+      /* ---------- Gently falling snow, across the whole page ---------- */
+      const canvas = document.getElementById("snow");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      const TAU = Math.PI * 2;
+      let width = 0;
+      let height = 0;
+      let flakes = [];
+      let lastTime = 0;
+      let running = !document.hidden;
+      let rafId = 0;
+
+      const rand = (min, max) => min + Math.random() * (max - min);
+
+      function targetCount() {
+        const base = Math.round(Math.min(120, Math.max(52, window.innerWidth / 11)));
+        return reduceMotion.matches ? Math.round(base * 0.62) : base;
+      }
+
+      function makeFlake(initial) {
+        const depth = Math.pow(Math.random(), 1.35);
+        const near = depth > 0.82;
+        return {
+          x: rand(-20, width + 20),
+          y: initial ? rand(-height, height) : rand(-60, -8),
+          r: near ? rand(2.3, 3.4) : rand(0.9, 1 + depth * 1.9),
+          fall: (near ? rand(27, 38) : rand(11, 13.5 + depth * 23)),
+          wind: rand(-0.28, 0.28) * (0.35 + depth),
+          sway: rand(0.45, 1.35),
+          phase: rand(0, TAU),
+          alpha: near ? rand(0.72, 0.95) : rand(0.44, 0.86),
+          twinkle: rand(0.5, 1.6),
+          near
+        };
+      }
+
+      function sizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = Math.max(1, window.innerWidth);
+        height = Math.max(1, window.innerHeight);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const desired = targetCount();
+        if (flakes.length !== desired) {
+          flakes = Array.from({ length: desired }, () => makeFlake(true));
+        }
+      }
+
+      function drawFrame(time) {
+        if (!running) return;
+        const dt = Math.min(0.05, lastTime ? (time - lastTime) / 1000 : 0.016);
+        lastTime = time;
+
+        // Reduced motion does not stop the snow: it falls fewer flakes, more slowly.
+        const pace = reduceMotion.matches ? 0.48 : 1;
+        const seconds = time / 1000;
+
+        ctx.clearRect(0, 0, width, height);
+        ctx.lineCap = "round";
+
+        for (let i = 0; i < flakes.length; i += 1) {
+          const flake = flakes[i];
+          const breath = 0.86 + 0.14 * Math.sin(seconds * flake.twinkle + flake.phase);
+
+          flake.y += flake.fall * pace * dt;
+          flake.x += (flake.wind * 34 + Math.sin(seconds * flake.sway + flake.phase) * 13) * pace * dt;
+
+          if (flake.y > height + 14) {
+            flake.y = rand(-50, -10);
+            flake.x = rand(-20, width + 20);
+          }
+          if (flake.x < -34) flake.x = width + 28;
+          if (flake.x > width + 34) flake.x = -28;
+
+          ctx.globalAlpha = flake.alpha * breath;
+
+          if (flake.near) {
+            // Soft six-armed flake for the closest, largest snowflakes.
+            ctx.shadowBlur = 9;
+            ctx.shadowColor = "rgba(214, 235, 255, .85)";
+            ctx.strokeStyle = "rgba(246, 250, 255, .97)";
+            ctx.lineWidth = Math.max(1, flake.r * 0.42);
+            for (let arm = 0; arm < 3; arm += 1) {
+              const angle = flake.phase + arm * (Math.PI / 3) + seconds * 0.1 * (flake.wind > 0 ? 1 : -1);
+              const dx = Math.cos(angle) * flake.r;
+              const dy = Math.sin(angle) * flake.r;
+              ctx.beginPath();
+              ctx.moveTo(flake.x - dx, flake.y - dy);
+              ctx.lineTo(flake.x + dx, flake.y + dy);
+              ctx.stroke();
+            }
+            ctx.fillStyle = "rgba(255, 255, 255, .95)";
+            ctx.beginPath();
+            ctx.arc(flake.x, flake.y, flake.r * 0.36, 0, TAU);
+            ctx.fill();
+          } else {
+            ctx.shadowBlur = flake.r > 1.7 ? 5 : 0;
+            ctx.shadowColor = "rgba(214, 235, 255, .75)";
+            ctx.fillStyle = "rgba(240, 248, 255, .97)";
+            ctx.beginPath();
+            ctx.arc(flake.x, flake.y, flake.r, 0, TAU);
+            ctx.fill();
+          }
+        }
+
+        ctx.globalAlpha = 1;
+        ctx.shadowBlur = 0;
+        rafId = window.requestAnimationFrame(drawFrame);
+      }
+
+      let resizeTimer = 0;
+      window.addEventListener("resize", () => {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(() => {
+          sizeCanvas();
+        }, 140);
+      }, { passive: true });
+
+      const onMotionPreferenceChange = () => {
+        sizeCanvas();
+      };
+      if (typeof reduceMotion.addEventListener === "function") {
+        reduceMotion.addEventListener("change", onMotionPreferenceChange);
+      } else if (typeof reduceMotion.addListener === "function") {
+        reduceMotion.addListener(onMotionPreferenceChange);
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        running = !document.hidden;
+        if (running) {
+          lastTime = 0;
+          window.cancelAnimationFrame(rafId);
+          rafId = window.requestAnimationFrame(drawFrame);
+        } else {
+          window.cancelAnimationFrame(rafId);
+        }
+      });
+
+      sizeCanvas();
+      rafId = window.requestAnimationFrame(drawFrame);
+    })();
+  </script>
+</body>
+</html>
